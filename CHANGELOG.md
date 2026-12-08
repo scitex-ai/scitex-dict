@@ -7,6 +7,12 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.1.9] — 2026-12-09
+
+- Route DotDict diagnostics through SciTeX Logging and declare that runtime dependency.
+- Declare the Sphinx toolchain in the maintainer docs group.
+- Qualify the reviewed source and installed wheel before explicitly publishing from main. Branch promotion happens through a regular pull request.
+
 ## [0.1.8] — 2026-06-20
 
 - CI: reconcile workflow set to the canonical scitex-app-compliant suite
