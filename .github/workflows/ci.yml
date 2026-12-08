@@ -55,4 +55,14 @@ jobs:
 
   rtd-sphinx-build:
     uses: scitex-ai/.github/.github/workflows/rtd-sphinx-build.yml@main
-    secrets: inherit
+    permissions:
+      contents: write
+      pull-requests: write
+    with:
+      dependency_group: docs
+      python_version: "3.11"
+      fail_on_warning: ${{ github.event_name == 'pull_request' }}
+      bundle_dir: >-
+        ${{ github.event_name == 'push' && github.ref == 'refs/heads/develop'
+            && !contains(github.event.head_commit.message, 'docs(sphinx_html): refresh from CI build')
+            && 'src/scitex_dict/_sphinx_html' || '' }}
