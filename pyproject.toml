@@ -38,13 +38,11 @@ classifiers = [
 #                                              (`pip install
 #                                              scitex-dict[dev]`).
 #
-# scitex-dict is pure-Python (stdlib only) and ships no CLI or MCP
-# server (cli=0, mcp=0 in SKILL.md). The only ecosystem-mandated hard
-# dep is `scitex-dev`, which registers the `scitex_dev.skills` and
-# `scitex_dev.docs` entry-points that this package publishes — without
-# it the Skills surface is non-functional after a bare install.
+# The dictionary operations are pure Python. The package uses Dev for
+# its skills and docs entry points and SciTeX logging for diagnostics.
 dependencies = [
     "scitex-dev>=0.11.7",
+    "scitex-logging>=0.1.0",
 ]
 
 [project.optional-dependencies]
@@ -62,9 +60,10 @@ dev = [
     "pytest-cov",
     "pytest-xdist",
     "ruff",
-    # Sphinx toolchain (was [docs]; collapsed into [dev] because docs
-    # are built by maintainers, not consumers — no runtime surface
-    # depends on them).
+]
+
+[dependency-groups]
+docs = [
     "sphinx>=7.0",
     "sphinx-rtd-theme>=2.0",
     "myst-parser>=2.0",
