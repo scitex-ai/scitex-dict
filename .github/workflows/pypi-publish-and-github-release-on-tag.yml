@@ -1,7 +1,10 @@
 name: Dict release
 
 # Use GitHub-hosted runners, as in the published 0.1.8 release.
-# Qualify the reviewed branch and tag before explicitly publishing from main.
+# A pushed `v*` tag whose commit is on main is tested, built (the tag must
+# match pyproject.toml) and published, then released, with no manual dispatch.
+# workflow_dispatch qualifies a branch without publishing (publish=false) or
+# re-runs publication of an existing tag from main (publish=true).
 
 on:
   push:
@@ -13,7 +16,7 @@ on:
         required: true
         type: string
       publish:
-        description: 'Publish the already qualified tag from main'
+        description: 'Re-run publication of an existing tag from main'
         default: false
         type: boolean
 
@@ -148,7 +151,7 @@ jobs:
           if-no-files-found: error
 
   publish:
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.publish
+    if: github.event_name == 'push' || (github.ref == 'refs/heads/main' && inputs.publish)
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -165,7 +168,7 @@ jobs:
       - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086
 
   github-release:
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.publish
+    if: github.event_name == 'push' || (github.ref == 'refs/heads/main' && inputs.publish)
     needs: [resolve, publish]
     runs-on: ubuntu-latest
     timeout-minutes: 10
