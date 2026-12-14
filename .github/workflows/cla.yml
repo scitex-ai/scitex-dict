@@ -1,9 +1,16 @@
 name: CLA Assistant
 
-# Org-level reusable-workflow caller (scitex-ai/.github; fleet CI
-# unification wave 2). Triggers/permissions preserved verbatim from the
-# prior local file; the job bodies live org-side so they cannot drift
-# per-repo.
+# Org-level reusable-workflow caller (scitex-ai/.github), pinned to a reviewed
+# commit. The signature ledger is written with an installation token of the
+# organization's CLA ledger GitHub App, not a personal access token.
+#
+# SECRET: only CLA_LEDGER_APP_PRIVATE_KEY (an organization secret shared with
+# this repository) is mapped, explicitly; never `secrets: inherit`, because
+# this job is startable by an outsider via `issue_comment` /
+# `pull_request_target`.
+#
+# `pull_request_target` runs the DEFAULT branch's copy of this file, so a
+# change here takes effect for PR checks once it reaches the default branch.
 
 on:
   issue_comment:
@@ -19,14 +26,9 @@ permissions:
 
 jobs:
   call:
-    uses: scitex-ai/.github/.github/workflows/cla.yml@main
+    uses: scitex-ai/.github/.github/workflows/cla.yml@cd21d26e375c6fca7f54a21da8330192230eac73
     with:
       owner_allowlist: "bot*,ywatanabe1989,LLEmacs"
-    # NAMED SECRET, not `inherit`. This caller runs on `issue_comment` and
-    # `pull_request_target` -- both unauthenticated on a public repo -- and
-    # `secrets: inherit` forwards EVERY secret this repo holds into a job an
-    # outsider can start, on the shared self-hosted runner the callee targets.
-    # Neither file shows that on its own: the caller names no runs-on, so the
-    # destination lives in the callee. Pass only the secret the callee declares.
+      ledger_app_id: "6165505"  # SciTeX CLA Ledger GitHub App (non-secret App ID)
     secrets:
-      GH_PERSONAL_ACCESS_TOKEN: ${{ secrets.GH_PERSONAL_ACCESS_TOKEN }}
+      CLA_LEDGER_APP_PRIVATE_KEY: ${{ secrets.CLA_LEDGER_APP_PRIVATE_KEY }}
