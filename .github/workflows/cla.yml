@@ -1,5 +1,17 @@
 name: CLA Assistant
 
+# Org-level reusable-workflow caller (scitex-ai/.github), pinned to a reviewed
+# commit. The signature ledger is written with an installation token of the
+# organization's CLA ledger GitHub App, not a personal access token.
+#
+# SECRET: only CLA_LEDGER_APP_PRIVATE_KEY (an organization secret shared with
+# this repository) is mapped, explicitly; never `secrets: inherit`, because
+# this job is startable by an outsider via `issue_comment` /
+# `pull_request_target`.
+#
+# `pull_request_target` runs the DEFAULT branch's copy of this file, so a
+# change here takes effect for PR checks once it reaches the default branch.
+
 on:
   issue_comment:
     types: [created]
@@ -14,20 +26,9 @@ permissions:
 
 jobs:
   call:
-    uses: scitex-ai/.github/.github/workflows/cla.yml@main
-    # NAMED SECRET, not `secrets: inherit`. This caller fires on
-    # `issue_comment` and `pull_request_target`, both of which an
-    # UNAUTHENTICATED outsider can trigger on a public repo, so `inherit`
-    # would forward EVERY secret this repository holds into a job a stranger
-    # caused to run -- on the shared, persistent self-hosted runner the
-    # callee may target. Neither file reveals that alone: the caller names no
-    # `runs-on`, so the destination lives in the callee. Pass ONLY the one
-    # secret the callee declares (`GH_PERSONAL_ACCESS_TOKEN`, required).
-    # Audit rule PS-224 flags the `inherit` form; `inherit` is not a
-    # convenience here, it is the vulnerability.
-    secrets:
-      GH_PERSONAL_ACCESS_TOKEN: ${{ secrets.GH_PERSONAL_ACCESS_TOKEN }}
+    uses: scitex-ai/.github/.github/workflows/cla.yml@cd21d26e375c6fca7f54a21da8330192230eac73
     with:
-      # This repo's allowlist includes LLEmacs in addition to the
-      # ecosystem-default "bot*,ywatanabe1989" — override to preserve it.
       owner_allowlist: "bot*,ywatanabe1989,LLEmacs"
+      ledger_app_id: "6165505"  # SciTeX CLA Ledger GitHub App (non-secret App ID)
+    secrets:
+      CLA_LEDGER_APP_PRIVATE_KEY: ${{ secrets.CLA_LEDGER_APP_PRIVATE_KEY }}
