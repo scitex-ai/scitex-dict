@@ -16,6 +16,8 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- CI: the checks (tests, import, audit, docs) run on GitHub's own machines when the organization
+  variable `CI_CHECKS_RUNS_ON` says so. Releases stay on our runners.
 - A pushed `v*` tag whose commit is on `main` and whose version matches
   `pyproject.toml` now runs the tests, builds, publishes to PyPI (trusted
   publishing) and creates the GitHub release, with no manual dispatch.
