@@ -23,6 +23,11 @@ def flatten(nested_dict, parent_key="", sep="_"):
     dict
         Single-level dictionary with joined keys.
 
+    Raises
+    ------
+    ValueError
+        If two values would get the same key, as in ``{"a": {"b": 1}, "a_b": 2}``.
+
     Example
     -------
     >>> flatten({"a": {"b": 1, "c": 2}})
@@ -38,7 +43,15 @@ def flatten(nested_dict, parent_key="", sep="_"):
                 items.append((f"{new_key}_{idx}", item))
         else:
             items.append((new_key, value))
-    return dict(items)
+    flat = {}
+    for key, value in items:
+        if key in flat:
+            raise ValueError(
+                f"two values would get the key {key!r}; choose another sep "
+                "so that none of them is lost"
+            )
+        flat[key] = value
+    return flat
 
 
 # EOF

@@ -105,6 +105,23 @@ def test_flatten_empty_input_returns_empty_dict():
     assert out == {}
 
 
+def test_flatten_refuses_to_lose_a_value_when_two_keys_meet():
+    # Arrange
+    nested = {"a": {"b": 1}, "a_b": 2}
+    # Act
+    # Assert
+    with pytest.raises(ValueError, match="same key|the key 'a_b'"):
+        flatten(nested)
+
+
+def test_flatten_keeps_both_values_with_another_separator():
+    # Arrange
+    nested = {"a": {"b": 1}, "a_b": 2}
+    # Act
+    result = flatten(nested, sep=".")
+    # Assert
+    assert result == {"a.b": 1, "a_b": 2}
+
 if __name__ == "__main__":
     import os
 
