@@ -7,6 +7,13 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+
+- `DotDict.update()` with another `DotDict` stored wrong entries or failed: it read the
+  keys as pairs, so `{"ab": 5}` became `{"a": "b"}`.
+- `flatten()` raises `ValueError` when two values would get the same key. It kept only
+  the last one before.
+
 ### Changed
 
 - A pushed `v*` tag whose commit is on `main` and whose version matches

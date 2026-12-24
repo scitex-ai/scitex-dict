@@ -921,6 +921,24 @@ def test_dotdict_complex_nested_update_preserves_deep_list_dict_mixture():
     assert dd.level1.level2.data[2]["nested"] == "value"
 
 
+def test_update_from_another_dotdict_copies_keys_and_values():
+    """Two-letter keys used to be taken for pairs: {"ab": 5} became {"a": "b"}."""
+    # Arrange
+    target = DotDict({"q": 1})
+    # Act
+    target.update(DotDict({"ab": 5, "cd": {"e": 6}}))
+    # Assert
+    assert target.to_dict() == {"q": 1, "ab": 5, "cd": {"e": 6}}
+
+
+def test_update_still_accepts_pairs():
+    # Arrange
+    target = DotDict()
+    # Act
+    target.update([("a", 1), ("b", 2)])
+    # Assert
+    assert target.to_dict() == {"a": 1, "b": 2}
+
 if __name__ == "__main__":
     import os
 
