@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# Timestamp: "2025-11-10 22:40:16 (ywatanabe)"
 
 
 def pop_keys(keys_list, keys_to_pop):

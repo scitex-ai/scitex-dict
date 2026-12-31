@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# Timestamp: "2025-11-10 22:38:40 (ywatanabe)"
 
 
 def flatten(nested_dict, parent_key="", sep="_"):
     """Recursively flatten a nested dict into a single-level dict.
 
     Keys are joined with ``sep`` (default ``"_"``). List / tuple values
-    are indexed numerically (``key_0``, ``key_1``, …).
+    are indexed numerically with the same separator (``key_0``, ``key_1``, …).
 
     Parameters
     ----------
@@ -40,7 +39,7 @@ def flatten(nested_dict, parent_key="", sep="_"):
             items.extend(flatten(value, new_key, sep=sep).items())
         elif isinstance(value, (list, tuple)):
             for idx, item in enumerate(value):
-                items.append((f"{new_key}_{idx}", item))
+                items.append((f"{new_key}{sep}{idx}", item))
         else:
             items.append((new_key, value))
     flat = {}

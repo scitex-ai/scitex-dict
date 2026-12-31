@@ -41,8 +41,8 @@ when conflicts indicate a bug rather than a deliberate override.
 ## `flatten(d, sep="_") -> dict`
 
 Recursively flatten a nested dict into a single level. Keys joined by
-``sep`` (default ``"_"``). Lists are indexed numerically. Reverse via
-custom unflatten if needed.
+``sep`` (default ``"_"``). Lists and tuples use the same separator for numeric
+indices. Duplicate output keys raise `ValueError`.
 
 ## `listed_dict(items) -> dict[K, list[V]]`
 

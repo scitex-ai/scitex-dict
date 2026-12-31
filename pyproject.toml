@@ -4,14 +4,11 @@ build-backend = "hatchling.build"
 
 [project]
 name = "scitex-dict"
-version = "0.1.8"
+version = "0.2.0"
 description = "Dictionary utilities (DotDict, safe_merge) for the SciTeX ecosystem"
 readme = "README.md"
 license = "AGPL-3.0-only"
 requires-python = ">=3.10"
-authors = [
-    { name = "Yusuke Watanabe" },
-]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Science/Research",
@@ -38,18 +35,14 @@ classifiers = [
 #                                              (`pip install
 #                                              scitex-dict[dev]`).
 #
-# scitex-dict is pure-Python (stdlib only) and ships no CLI or MCP
-# server (cli=0, mcp=0 in SKILL.md). The only ecosystem-mandated hard
-# dep is `scitex-dev`, which registers the `scitex_dev.skills` and
-# `scitex_dev.docs` entry-points that this package publishes — without
-# it the Skills surface is non-functional after a bare install.
+# SciTeX Dev supports docs and skills discovery. SciTeX Logging provides diagnostics.
 dependencies = [
     "scitex-dev>=0.11.7",
     "scitex-logging>=0.1.0",
 ]
 
 [project.optional-dependencies]
-# Pure-stdlib package with no runtime extras; [all] maps to [dev]
+# There are no optional runtime features. [all] maps to [dev]
 # so `pip install scitex-dict[all]` stays functional (PS-214/215).
 all = [
     "scitex-dict[dev]",
@@ -77,9 +70,9 @@ docs = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/ywatanabe1989/scitex-dict"
-Repository = "https://github.com/ywatanabe1989/scitex-dict"
-Issues = "https://github.com/ywatanabe1989/scitex-dict/issues"
+Homepage = "https://github.com/scitex-ai/scitex-dict"
+Repository = "https://github.com/scitex-ai/scitex-dict"
+Issues = "https://github.com/scitex-ai/scitex-dict/issues"
 Documentation = "https://scitex-dict.readthedocs.io"
 
 [project.entry-points."scitex.cli"]

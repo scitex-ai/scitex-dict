@@ -13,8 +13,8 @@ tags: [scitex-dict-installation]
 pip install scitex-dict
 ```
 
-Pure-Python (stdlib-only); requires ``scitex-dev>=0.11.7`` for Skills / Docs entry-point
-registration (the ``[all]`` extra is empty — no graceful-degradation deps exist).
+Requires `scitex-dev` for skills and docs discovery and `scitex-logging` for
+diagnostics. The `[all]` extra includes the development tools.
 
 ## Verify
 
@@ -26,7 +26,7 @@ python -c "from scitex_dict import DotDict, safe_merge, flatten; print('ok')"
 ## Editable install (development)
 
 ```bash
-git clone https://github.com/ywatanabe1989/scitex-dict
+git clone https://github.com/scitex-ai/scitex-dict
 cd scitex-dict
 pip install -e '.[dev]'
 ```

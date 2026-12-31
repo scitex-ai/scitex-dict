@@ -18,6 +18,6 @@ Development
 
 .. code-block:: bash
 
-   git clone https://github.com/ywatanabe1989/scitex-dict.git
+   git clone https://github.com/scitex-ai/scitex-dict.git
    cd scitex-dict
    pip install -e ".[dev]"

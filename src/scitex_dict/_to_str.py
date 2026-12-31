@@ -1,9 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# Timestamp: "2025-11-10 22:38:47 (ywatanabe)"
 
 
-# Time-stamp: "ywatanabe (2024-11-03 00:48:22)"
 
 
 def to_str(dictionary, delimiter="_"):
