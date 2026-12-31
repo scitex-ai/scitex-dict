@@ -5,15 +5,16 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>scitex_dict._pop_keys &mdash; SciTeX Dict v0.1.7</title>
+  <title>scitex_dict._pop_keys &mdash; SciTeX Dict v0.2.0</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
 
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=ca7ad2ea"></script>
+      <script src="../../_static/documentation_options.js?v=1be0d999"></script>
       <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -119,13 +120,12 @@
              
   <h1>Source code for scitex_dict._pop_keys</h1><div class="highlight"><pre>
 <span></span><span class="ch">#!/usr/bin/env python3</span>
-<span class="c1"># Timestamp: &quot;2025-11-10 22:40:16 (ywatanabe)&quot;</span>
 
 
 <div class="viewcode-block" id="pop_keys">
 <a class="viewcode-back" href="../../api/scitex_dict.html#scitex_dict.pop_keys">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">pop_keys</span><span class="p">(</span><span class="n">keys_list</span><span class="p">,</span> <span class="n">keys_to_pop</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Remove specified keys from a list of keys.</span>
+<span class="w">    </span><span class="sd">"""Remove specified keys from a list of keys.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -141,11 +141,11 @@
 
 <span class="sd">    Example</span>
 <span class="sd">    -------</span>
-<span class="sd">    &gt;&gt;&gt; keys_list = [&#39;a&#39;, &#39;b&#39;, &#39;c&#39;, &#39;d&#39;, &#39;e&#39;, &#39;bde&#39;]</span>
-<span class="sd">    &gt;&gt;&gt; keys_to_pop = [&#39;b&#39;, &#39;d&#39;]</span>
+<span class="sd">    &gt;&gt;&gt; keys_list = ['a', 'b', 'c', 'd', 'e', 'bde']</span>
+<span class="sd">    &gt;&gt;&gt; keys_to_pop = ['b', 'd']</span>
 <span class="sd">    &gt;&gt;&gt; pop_keys(keys_list, keys_to_pop)</span>
-<span class="sd">    [&#39;a&#39;, &#39;c&#39;, &#39;e&#39;, &#39;bde&#39;]</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    ['a', 'c', 'e', 'bde']</span>
+<span class="sd">    """</span>
     <span class="k">return</span> <span class="p">[</span><span class="n">k</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">keys_list</span> <span class="k">if</span> <span class="n">k</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">keys_to_pop</span><span class="p">]</span></div>
 
 

@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# Timestamp: "2025-11-10 22:39:50 (ywatanabe)"
 
 
 from collections import defaultdict

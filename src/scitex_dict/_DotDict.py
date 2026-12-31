@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# Timestamp: "2025-11-10 22:40:05 (ywatanabe)"
 
 
 import json
@@ -219,8 +218,9 @@ class DotDict:
         """
         Updates the dictionary with the key-value pairs from another dictionary or iterable.
         """
-        if isinstance(dictionary, dict):
-            iterator = dictionary.items()
+        # A DotDict is not a dict, but it is a mapping: it has keys, not pairs
+        if hasattr(dictionary, "keys"):
+            iterator = [(key, dictionary[key]) for key in dictionary.keys()]
         # Allow updating from iterables of key-value pairs
         elif hasattr(dictionary, "__iter__"):
             iterator = dictionary

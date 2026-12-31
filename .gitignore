@@ -11,3 +11,8 @@ build/
 
 # Python virtualenv
 .venv/
+/.worktrees/
+
+# Local Sphinx build state
+.doctrees/
+.buildinfo
