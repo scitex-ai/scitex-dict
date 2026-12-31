@@ -5,25 +5,16 @@ All notable changes to `scitex-dict` are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 versions follow [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.2.0] - 2027-01-01
 
-### Fixed
+- `DotDict.update()` correctly copies keys and values from another `DotDict`.
+- `flatten()` raises `ValueError` if two values produce the same key. Custom separators also apply before list and tuple indices.
 
-- `DotDict.update()` with another `DotDict` stored wrong entries or failed: it read the
-  keys as pairs, so `{"ab": 5}` became `{"a": "b"}`.
-- `flatten()` raises `ValueError` when two values would get the same key. It kept only
-  the last one before.
+## [0.1.9] — 2026-12-09
 
-### Changed
-
-- CI: the checks (tests, import, audit, docs) run on GitHub's own machines when the organization
-  variable `CI_CHECKS_RUNS_ON` says so. Releases stay on our runners.
-- A pushed `v*` tag whose commit is on `main` and whose version matches
-  `pyproject.toml` now runs the tests, builds, publishes to PyPI (trusted
-  publishing) and creates the GitHub release, with no manual dispatch.
-  `workflow_dispatch` stays optional: from `main` with `publish=true` it
-  re-runs publication of an existing tag; with `publish=false` it qualifies a
-  branch without publishing.
+- Route DotDict diagnostics through SciTeX Logging and declare that runtime dependency.
+- Declare the Sphinx toolchain in the maintainer docs group.
+- Qualify the reviewed source and installed wheel before explicitly publishing from main. Branch promotion happens through a regular pull request.
 
 ## [0.1.8] — 2026-06-20
 

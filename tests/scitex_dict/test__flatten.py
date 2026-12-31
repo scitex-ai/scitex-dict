@@ -105,6 +105,18 @@ def test_flatten_empty_input_returns_empty_dict():
     assert out == {}
 
 
+@pytest.mark.parametrize("sequence", [[1, 2], (1, 2)])
+def test_flatten_custom_separator_preserves_sequence_values(sequence):
+    # Arrange
+    nested = {"group": {"items": sequence}, "group.items_0": 3}
+
+    # Act
+    result = flatten(nested, sep=".")
+
+    # Assert
+    assert result == {"group.items.0": 1, "group.items.1": 2, "group.items_0": 3}
+
+
 def test_flatten_refuses_to_lose_a_value_when_two_keys_meet():
     # Arrange
     nested = {"a": {"b": 1}, "a_b": 2}
@@ -121,6 +133,7 @@ def test_flatten_keeps_both_values_with_another_separator():
     result = flatten(nested, sep=".")
     # Assert
     assert result == {"a.b": 1, "a_b": 2}
+
 
 if __name__ == "__main__":
     import os
